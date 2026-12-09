@@ -150,6 +150,8 @@ button.thumb{display:block;width:100%;border:0;padding:0;margin:0;font:inherit;c
 .lb[hidden],.lb-btn[hidden],.lb-dots[hidden]{display:none}
 .lb img{max-width:min(92vw,460px);max-height:74vh;width:auto;height:auto;border-radius:20px;border:4px solid #0b1222;background:#0b1222;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .lb img.wide{max-width:min(92vw,1100px);border-radius:14px}
+.lb video{max-width:min(92vw,420px);max-height:74vh;width:auto;height:auto;border-radius:20px;border:4px solid #0b1222;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb img[hidden],.lb video[hidden]{display:none}
 .lb-cap{margin:0;color:var(--soft);font-size:15px;text-align:center}
 .lb-cap b{color:var(--ink)}
 .lb-dots{display:flex;gap:8px}
@@ -166,7 +168,8 @@ button.thumb{display:block;width:100%;border:0;padding:0;margin:0;font:inherit;c
 .card p{margin:0;color:var(--soft);font-size:15px}
 .card .tags{margin-top:auto;padding-top:6px}
 .links{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:15px}
-.links a{color:var(--y);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.links a,.links button{color:var(--y);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.links button{background:none;border:0;padding:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px);align-items:start}
 .ways{display:grid;gap:12px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}
@@ -231,7 +234,7 @@ footer{background:#0b1222;border-top:1px solid var(--line);padding:28px max(5vw,
         <a class="btn ghost" href="https://wa.me/9647709950499">واتسئاپ</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>٦+</b><small>پرۆژەی تەواو</small></div>
+        <div class="stat"><b>٧+</b><small>پرۆژەی تەواو</small></div>
         <div class="stat"><b>٢</b><small>دیڤلۆپەر</small></div>
         <div class="stat"><b>وێب و ئەپ</b><small>لە یەک شوێن</small></div>
       </div>
@@ -339,6 +342,7 @@ footer{background:#0b1222;border-top:1px solid var(--line);padding:28px max(5vw,
   <button class="lb-btn lb-x" id="lbX" type="button" aria-label="داخستن">✕</button>
   <button class="lb-btn lb-nav lb-prev" id="lbPrev" type="button" aria-label="وێنەی پێشوو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
   <img id="lbImg" alt="">
+  <video id="lbVid" controls playsinline preload="none" hidden></video>
   <p class="lb-cap" id="lbCap"></p>
   <div class="lb-dots" id="lbDots"></div>
   <button class="lb-btn lb-nav lb-next" id="lbNext" type="button" aria-label="وێنەی دواتر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -392,6 +396,7 @@ footer{background:#0b1222;border-top:1px solid var(--line);padding:28px max(5vw,
     phone:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#172036"/><rect x="40" y="30" width="150" height="120" rx="8" fill="#1e293b"/><rect x="40" y="30" width="150" height="16" rx="8" fill="#0b1222"/><g fill="#2a3a55"><rect x="52" y="58" width="60" height="30" rx="5"/><rect x="120" y="58" width="58" height="30" rx="5"/><rect x="52" y="98" width="126" height="9" rx="4"/><rect x="52" y="114" width="100" height="9" rx="4"/></g><rect x="200" y="40" width="80" height="150" rx="14" fill="#0b1222"/><rect x="207" y="50" width="66" height="130" rx="8" fill="#1e293b"/><g fill="#2a3a55"><rect x="214" y="62" width="52" height="24" rx="5"/><rect x="214" y="94" width="52" height="8" rx="4"/><rect x="214" y="108" width="40" height="8" rx="4"/></g><rect x="214" y="158" width="52" height="14" rx="5" fill="#facc15"/><path d="M190 110 C 196 110, 198 112, 207 112" stroke="#facc15" stroke-width="3" stroke-dasharray="4 4" fill="none"/></svg>`
   };
   const works = [
+    {t:"یاریگای دایک",k:"app",kl:"ئەپ",a:"phone",d:"سرەگرتنی ئۆنلاینی یاریگای تۆپی پێ. کڕیار ڕۆژ و کاتێکی بەتاڵ هەڵدەبژێرێت و داواکاری دەنێرێت، خاوەنی یاریگاش قبوڵی دەکات. کاتە گیراوەکان بە زیندوویی بۆ هەمووان نوێ دەبنەوە، لەگەڵ ئامار و تۆماری پارەدان. هەم ماڵپەڕە و هەم ئەپی ئەندرۆید.",tags:["Flutter","Dart","Firebase"],shape:"phone",imgs:[["images/dayk-1.webp","هەڵبژاردنی ڕۆژ و کات"],["images/dayk-2.webp","ناردنی داواکاری"],["images/dayk-3.webp","داواکارییەکە نێردرا"],["images/dayk-4.webp","پشتڕاستکردنەوەی سرەگرتن"]],vid:["videos/dayk-stadium.mp4","images/dayk-poster.webp"],links:[["بینینی ڕاستەوخۆ","https://dayk-stadium.web.app"]]},
     {t:"ڕێبەر",k:"web",kl:"ماڵپەڕ",a:"map",d:"دۆزینەوەی ڕێگا لە نێوان شارەکانی هەرێمی کوردستان بە BFS و Dijkstra. ماڵپەڕێکی شێوە-ئەپە و لەسەر GitHub Pages بڵاوکراوەتەوە.",tags:["JavaScript","BFS","Dijkstra"],shape:"phone",imgs:[["images/rebar-1.webp","نەخشەی شارەکان"],["images/rebar-2.webp","ئەنجامی دۆزینەوەی ڕێگا"]],links:[["بینینی ڕاستەوخۆ","https://abdrahman1h.github.io/rebar/"],["کۆد","https://github.com/abdrahman1h/rebar"]]},
     {t:"سیستەمی بەڕێوەبردنی خوێندکاران",k:"sys",kl:"سیستەم",a:"dash",d:"داشبۆرد بۆ خوێندکار، مامۆستا، سەرۆکی بەش، ڕاگرایەتی و ئەدمین، لەگەڵ کتێبخانە و ڕۆڵ و ئاسایشی بەرز.",tags:["HTML/CSS/JS","PHP","MySQL"],shape:"wide",imgs:[["images/students-system-1.webp","داشبۆردی ئەدمین"],["images/students-system-2.webp","داشبۆردی خوێندکار"],["images/students-system-3.webp","چوونەژوورەوە"]],links:[["بینینی ڕاستەوخۆ","https://garmian-server1.vercel.app/"]]},
     {t:"ئەپی سیستەمی خوێندکاران",k:"app",kl:"ئەپ",a:"phone",d:"وەشانی مۆبایلی سیستەمی خوێندکاران بە Flutter، بەستراو بە هەمان داتابەیسی ماڵپەڕەکە.",tags:["Flutter","Dart","MySQL"],shape:"phone",imgs:[["images/students-app-1.webp","چوونەژوورەوە"],["images/students-app-2.webp","داشبۆردی سەرەکی"],["images/students-app-3.webp","ڕاگەیاندنەکان"]],links:[["دابەزاندنی ئەپ (APK)","https://github.com/zeraktech025-rgb/ZerakTech/releases/latest/download/app-release.apk"]]},
@@ -401,6 +406,7 @@ footer{background:#0b1222;border-top:1px solid var(--line);padding:28px max(5vw,
   ];
   const list = document.getElementById("workList");
   const kd = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const gal = w => w.vid ? [...w.imgs, [w.vid[0], "ڤیدیۆی ناساندن", w.vid[1]]] : w.imgs;
   const thumb = w => {
     const kind = `<span class="kind">${w.kl}</span>`;
     if (!w.imgs || !w.imgs.length) return `<div class="thumb">${art[w.a]}${kind}</div>`;
@@ -411,14 +417,14 @@ footer{background:#0b1222;border-top:1px solid var(--line);padding:28px max(5vw,
     } else {
       inner = `<span class="win"><img src="${w.imgs[0][0]}" alt="" loading="lazy" decoding="async"></span>`;
     }
-    return `<button class="thumb shots" type="button" data-g="${works.indexOf(w)}" aria-label="بینینی وێنەکانی ${w.t}">${inner}${kind}<span class="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>${kd(w.imgs.length)} وێنە</span></button>`;
+    return `<button class="thumb shots" type="button" data-g="${works.indexOf(w)}" aria-label="بینینی وێنەکانی ${w.t}">${inner}${kind}<span class="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>${kd(w.imgs.length)} وێنە${w.vid ? " · ڤیدیۆ" : ""}</span></button>`;
   };
   const show = f => {
     list.innerHTML = works.filter(w => f==="all" || w.k===f).map(w => `
       <article class="card">
         ${thumb(w)}
         <div class="body"><h3>${w.t}</h3><p>${w.d}</p>
-          ${w.links.length?`<div class="links">${w.links.map(l=>`<a href="${l[1]}" ${l[1].endsWith(".apk")?"download":"target=\"_blank\" rel=\"noopener\""}>${l[0]} ←</a>`).join("")}</div>`:""}
+          ${w.links.length||w.vid?`<div class="links">${w.vid?`<button type="button" data-v="${works.indexOf(w)}">ڤیدیۆی ناساندن ▶</button>`:""}${w.links.map(l=>`<a href="${l[1]}" ${l[1].endsWith(".apk")?"download":"target=\"_blank\" rel=\"noopener\""}>${l[0]} ←</a>`).join("")}</div>`:""}
           <div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>
           <a class="ask" target="_blank" rel="noopener" href="${wa(`سڵاو زیرەک تێک 👋\nپرۆژەی «${w.t}»م لە ماڵپەڕەکەتان بینی، دەمەوێت شتێکی وەک ئەوەم بۆ دروست بکەن.\n\n`)}">${waIc}دەمەوێت شتێکی وەک ئەمە</a></div>
       </article>`).join("");
@@ -431,19 +437,30 @@ footer{background:#0b1222;border-top:1px solid var(--line);padding:28px max(5vw,
   });
 
   const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), lbDots = document.getElementById("lbDots");
-  const lbPrev = document.getElementById("lbPrev"), lbNext = document.getElementById("lbNext"), lbX = document.getElementById("lbX");
-  let cur = null, idx = 0, lastFocus = null, tx = null;
+  const lbPrev = document.getElementById("lbPrev"), lbNext = document.getElementById("lbNext"), lbX = document.getElementById("lbX"), lbVid = document.getElementById("lbVid");
+  let cur = null, items = [], idx = 0, lastFocus = null, tx = null;
   const paint = () => {
-    const [src, cap] = cur.imgs[idx];
-    lbImg.src = src; lbImg.alt = cap || cur.t; lbImg.className = cur.shape === "phone" ? "" : "wide";
-    lbCap.innerHTML = `<b>${cur.t}</b>${cap ? " · " + cap : ""}${cur.imgs.length > 1 ? ` · ${kd(idx + 1)} / ${kd(cur.imgs.length)}` : ""}`;
-    lbDots.innerHTML = cur.imgs.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("");
-    lbPrev.hidden = lbNext.hidden = lbDots.hidden = cur.imgs.length < 2;
+    const [src, cap, poster] = items[idx];
+    const isVid = src.endsWith(".mp4");
+    lbImg.hidden = isVid; lbVid.hidden = !isVid;
+    if (isVid) {
+      if (lbVid.getAttribute("src") !== src) { lbVid.poster = poster || ""; lbVid.src = src; }
+      lbVid.play().catch(() => {});
+    } else {
+      lbVid.pause();
+      lbImg.src = src; lbImg.alt = cap || cur.t; lbImg.className = cur.shape === "phone" ? "" : "wide";
+    }
+    lbCap.innerHTML = `<b>${cur.t}</b>${cap ? " · " + cap : ""}${items.length > 1 ? ` · ${kd(idx + 1)} / ${kd(items.length)}` : ""}`;
+    lbDots.innerHTML = items.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("");
+    lbPrev.hidden = lbNext.hidden = lbDots.hidden = items.length < 2;
   };
-  const openLb = g => { cur = works[g]; idx = 0; lastFocus = document.activeElement; paint(); lb.hidden = false; document.body.style.overflow = "hidden"; lbX.focus(); };
-  const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
-  const step = d => { idx = (idx + d + cur.imgs.length) % cur.imgs.length; paint(); };
-  list.addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) openLb(+b.dataset.g); });
+  const openLb = (g, start = 0) => { cur = works[g]; items = gal(cur); idx = start; lastFocus = document.activeElement; paint(); lb.hidden = false; document.body.style.overflow = "hidden"; lbX.focus(); };
+  const closeLb = () => { lbVid.pause(); lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+  const step = d => { idx = (idx + d + items.length) % items.length; paint(); };
+  list.addEventListener("click", e => {
+    const v = e.target.closest("[data-v]"); if (v) { const g = +v.dataset.v; openLb(g, gal(works[g]).length - 1); return; }
+    const b = e.target.closest("[data-g]"); if (b) openLb(+b.dataset.g);
+  });
   lbX.addEventListener("click", closeLb);
   lbPrev.addEventListener("click", () => step(-1));
   lbNext.addEventListener("click", () => step(1));
@@ -458,7 +475,7 @@ footer{background:#0b1222;border-top:1px solid var(--line);padding:28px max(5vw,
   lb.addEventListener("touchend", e => {
     if (tx === null) return;
     const dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 40 && cur.imgs.length > 1) step(dx > 0 ? 1 : -1);
+    if (Math.abs(dx) > 40 && items.length > 1) step(dx > 0 ? 1 : -1);
   });
 
   const menu = document.getElementById("menu"), burger = document.getElementById("burger");
