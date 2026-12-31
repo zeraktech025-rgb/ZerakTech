@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8">
+<title>دەرمانخانەی دایک</title>
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#00573f"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'">
+<style>
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn.woff2) format('woff2');font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0c211a,#eaf6f0);--dim:light-dark(#50655c,#9db8ac);--line:light-dark(#d5e2dc,#1f3c30);--soft:light-dark(#eef6f2,#0b2419);--green:#00573f;--act:light-dark(#00704f,#35c794);--on:light-dark(#fff,#04140d);--pink:light-dark(#ffd6e0,#3d1723);--red:light-dark(#c4123a,#ff8aa0);--amber:light-dark(#8a5200,#ffc46b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Vazirmatn,"Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.25;font-weight:800}h2{font-size:21px;font-weight:800;line-height:1.4}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button,.btn{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 16px;font-weight:600;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pri{background:var(--act);border-color:var(--act);color:var(--on)}.bad{color:var(--red)}button:disabled{opacity:.5;cursor:default}
+input,select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 12px;font-size:16px}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600}label input,label select{margin-top:4px;font-weight:400}label.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.dim{color:var(--dim);font-size:14px}.red{color:var(--red)}.amb{color:var(--amber)}.scroll{overflow-x:auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px}.chips button{flex:none;border-radius:99px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[hidden]{display:none!important}body.c [data-m],body.web [data-d]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="web">
+<style>
+#app{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:100vh}
+#nav{background:var(--green);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:14px 8px;overflow-y:auto}
+#nav .mk{width:56px;margin:0 auto 10px;display:block}
+#nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px;border-radius:12px}
+#nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#nav a[aria-current]{background:#ffd6e0;color:#00402e}
+#nav .by{margin-top:auto;font-size:13px}#nav .by img{width:46px}
+main{padding:22px clamp(16px,3vw,36px) 48px;max-width:1340px;width:100%;margin-inline:auto}
+#note{background:var(--pink);padding:8px 16px;font-size:15px}
+.head{margin-bottom:18px}
+@media(max-width:899px){#app{display:block}#nav{position:fixed;inset:auto 0 0 0;height:auto;z-index:5;flex-direction:row;padding:5px 6px max(5px,env(safe-area-inset-bottom));gap:0}#nav a{flex:1;font-size:13px;padding:5px 0;gap:0}#nav .mk,#nav .by{display:none}main{padding-bottom:160px}}
+</style>
+<div id="app">
+<nav id="nav" aria-label="بەشەکان">
+<svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20v18h18v20H42v18H22V42H4V22h18z" fill="#fff"/><path d="M32 45C19 36 20 24 26.500 24c3 0 5 2 5.500 4 .5-2 2.500-4 5.500-4C44 24 45 36 32 45z" fill="#d81e4a"/></svg>
+<a href="#sell"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.500 11h10L20 7H6"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16" cy="19.500" r="1.300"/></svg>فرۆشتن</a>
+<a href="#stock"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg>کۆگا</a>
+<a href="#buy" data-m><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>کڕین</a>
+<a href="#debts"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M17 8v6M14.500 11h5"/></svg>قەرز</a>
+<a href="#report"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>ڕاپۆرت</a>
+<a href="#set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>ڕێکخستن</a>
+<a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/></svg>دەربارە</a>
+<a class="by" href="#about"><img src="zeraktech-mark.png" alt="">زیرەک تێک</a>
+</nav>
+<div>
+<div id="note" role="status" hidden></div>
+<main>
+<style>
+#sell{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:26px;align-items:start}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin-top:14px}
+.bx{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:start;padding:0;border:0;border-radius:5px;overflow:hidden;background:var(--c);color:#10241c;min-height:176px;box-shadow:inset 0 -7px 0 #0000001c;transition:transform .12s}
+.bx:hover:not(:disabled){transform:translateY(-3px)}
+.bx .t{background:#fff;padding:9px 11px;margin-top:12px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}.bx .t small{display:block;font-weight:400;font-size:13px;color:#4a5f56}
+.bx .f{padding:8px 11px 14px;margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:6px;font-size:13px;font-weight:600;line-height:1.4}.bx .f b{font-size:17px;display:block}
+.bx svg{width:40px;height:40px;flex:none;fill:none;stroke:#10241c;stroke-width:1.700;stroke-linejoin:round;stroke-linecap:round}
+#cart{background:var(--pink);border-radius:6px;padding:18px;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto}
+.ln{padding:10px 0;border-bottom:1.500px dashed color-mix(in srgb,var(--ink) 28%,transparent)}
+.ln .row{gap:6px;margin-top:6px}.ln button{min-width:44px;padding:4px 10px}.ln input{width:62px;text-align:center}
+.tot{font-size:32px;font-weight:800;line-height:1.3}
+.seg{display:flex;gap:6px}.seg button{flex:1}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#cart .fld{display:grid;gap:10px;margin:12px 0}
+#bar{display:none}
+.empty{background:var(--soft);border-radius:6px;padding:clamp(24px,5vw,52px);grid-column:1/-1;display:grid;gap:14px;justify-items:start}
+@media(max-width:1100px){#sell{grid-template-columns:minmax(0,1fr) 310px;gap:18px}}
+@media(max-width:680px){#sell{display:block}#shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#cart{display:none}#cart.open{display:block;position:fixed;inset:0;z-index:9;max-height:none;border-radius:0;padding-bottom:40px}#bar.on{display:flex;position:fixed;inset:auto 12px calc(70px + env(safe-area-inset-bottom));z-index:4;min-height:54px;justify-content:space-between}}
+@media(min-width:681px){#cartx{display:none}}
+</style>
+<section id="sell" data-v>
+<div><div class="head"><h1>فرۆشتن</h1></div>
+<input id="q" type="search" autocomplete="off" placeholder="ناوی دەرمان بنووسە، یان بارکۆد سکان بکە" aria-label="گەڕانی دەرمان">
+<div class="chips" id="cats"></div>
+<div id="shelf"></div></div>
+<aside id="cart" aria-label="پسوولە"><div class="row sp"><h2>پسوولە</h2><button id="cartx" data-a="cartx">داخستن</button></div>
+<div id="lines"></div>
+<div id="payb" hidden><div class="fld">
+<div class="seg"><button data-a="pm" data-i="cash" aria-pressed="true">کاش</button><button data-a="pm" data-i="debt" aria-pressed="false">قەرز</button></div>
+<label>داشکاندن (د.ع)<input id="disc" inputmode="numeric" autocomplete="off"></label>
+<label id="custL" hidden>ناوی کڕیار<input id="cust" list="cusl" autocomplete="off"></label>
+<label><span id="recvT">پارەی وەرگیراو</span><input id="recv" inputmode="numeric" autocomplete="off"></label></div>
+<div class="dim">کۆی گشتی</div><div class="tot" id="ctot"></div><div id="chg"></div>
+<div class="row" style="margin-top:12px"><button class="pri" data-a="checkout" id="ok" style="flex:1">تەواوکردنی فرۆشتن</button><button data-a="clear">پاککردنەوە</button></div></div>
+</aside><datalist id="cusl"></datalist><datalist id="supl"></datalist>
+<button id="bar" class="pri" data-a="carto"></button>
+</section>
+<style>
+table{width:100%;border-collapse:collapse}th{text-align:start;font-size:14px;color:var(--dim);padding:8px}td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;background:var(--green);color:#fff;border-radius:6px;margin-bottom:18px;overflow:hidden}
+.figs div{padding:14px 18px}.figs b{display:block;font-size:24px;line-height:1.4;font-weight:800}.figs .k{background:#ffd6e0;color:#10241c}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.500em;margin-inline-start:-8em;color:var(--dim);font-size:14px}.stack td.w{padding-inline-start:0}.stack td.w::before{display:none}.figs{grid-template-columns:1fr 1fr}.figs b{font-size:20px}}
+</style>
+<section id="stock" data-v hidden>
+<div class="head row sp"><h1>کۆگا</h1><div class="row"><button data-a="csvS" data-m>داگرتنی CSV</button><button data-a="cat0" data-m>لیستی دەرمانە باوەکان</button><button class="pri" data-a="med" data-m>دەرمانی نوێ</button></div></div>
+<div class="figs" id="sfig" data-m></div>
+<input id="sq" type="search" autocomplete="off" placeholder="گەڕان بە ناو، بارکۆد یان ڕەف" aria-label="گەڕان لە کۆگا"><div class="chips" id="sf"></div>
+<table class="stack"><thead><tr><th>دەرمان</th><th>بڕ</th><th>نزیکترین بەسەرچوون</th><th>نرخی فرۆشتن</th><th>ڕەف</th></tr></thead><tbody id="srows"></tbody></table><button data-a="more" id="more" hidden>زیاتر پیشان بدە</button>
+</section>
+<style>
+#buy .top{background:var(--pink);border-radius:6px;padding:18px;margin-bottom:18px}
+.bl{padding:14px 0;border-bottom:1px solid var(--line)}.bl .g2{margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+#sug{display:grid;gap:4px;margin:6px 0}#sug button{justify-content:space-between}
+</style>
+<section id="buy" data-v hidden>
+<div class="head row sp"><h1>کڕین لە دابینکەر</h1><button data-a="medB">دەرمانی نوێ</button></div>
+<div class="top g2"><label>دابینکەر<input id="bsup" list="supl" autocomplete="off"></label><label>ژمارەی پسوولەی دابینکەر<input id="binv" autocomplete="off"></label></div>
+<input id="bq" type="search" autocomplete="off" placeholder="دەرمان زیاد بکە: ناو یان بارکۆد" aria-label="زیادکردنی دەرمان بۆ کڕین"><div id="sug"></div>
+<div id="blines"></div>
+<div id="bend" hidden style="margin-top:16px"><div class="g2"><div><div class="dim">کۆی کڕین</div><div class="tot" id="btot"></div></div><label>پارەی دراو<input id="bpaid" inputmode="numeric" autocomplete="off" placeholder="بەتاڵ = هەمووی دراوە"></label></div><p id="bdebt" class="amb"></p><button class="pri" data-a="buyok" style="margin-top:10px">تۆمارکردن و زیادکردن بۆ کۆگا</button></div>
+</section>
+<section id="debts" data-v hidden>
+<div class="head row sp"><h1>قەرز</h1><button class="pri" data-a="party">ناوی نوێ</button></div>
+<div class="figs" id="dfig"></div><div class="chips" id="dt"></div>
+<table class="stack"><thead><tr><th>ناو</th><th>مۆبایل</th><th>قەرزی ماوە</th><th></th></tr></thead><tbody id="drows"></tbody></table>
+</section>
+<style>
+#bars{display:flex;gap:4px;height:210px;align-items:stretch;overflow-x:auto;padding-top:8px}#bars div{flex:1 0 26px;max-width:90px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;color:var(--dim)}#bars i{display:block;background:var(--act);border-radius:3px 3px 0 0;min-height:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px;margin:22px 0}
+.hb{margin:9px 0}.hb i{display:block;height:12px;background:#e8839c;border-radius:2px;margin-top:3px}
+#jr button{width:100%;justify-content:space-between;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 4px;text-align:start;font-weight:400}
+</style>
+<section id="report" data-v hidden>
+<div class="head row sp"><h1>ڕاپۆرت</h1><div class="row"><button data-a="csvR" data-m>داگرتنی CSV</button><button data-a="exp" data-m>خەرجی نوێ</button></div></div>
+<div class="chips" id="rr" data-m></div>
+<div class="g2" data-m style="margin:8px 0 16px;max-width:420px"><label>لە<input id="rf" type="date"></label><label>تا<input id="rt" type="date"></label></div>
+<div class="figs" id="rfig" data-m></div>
+<div class="two" data-m><div><h2>فرۆشتن بەپێی ڕۆژ</h2><div id="bars"></div></div><div><h2>زۆرترین فرۆش</h2><div id="top"></div></div></div>
+<h2>هەموو جووڵەکان</h2><div id="jr"></div>
+</section>
+<style>
+#about{gap:26px}#about .band{border-radius:6px;padding:clamp(20px,4vw,44px)}
+.ph{background:var(--green);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,260px);gap:24px;align-items:center}.ph p{max-width:60ch;margin-top:10px}.ph dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0}.ph dt{opacity:.8}.ph dd{margin:0}.ph button{background:transparent;color:#fff;border-color:#ffffff88}
+.zt{background:#06222e;color:#e9f7fc;display:grid;grid-template-columns:minmax(120px,270px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:18px}.zt img{width:100%}.zt p{max-width:64ch;margin-top:10px}.zt .btn{background:#7fd6ff;color:#06222e;border:0}
+@media(max-width:600px){.ph,.zt{grid-template-columns:1fr}.ph svg{width:110px;order:-1}.zt img{width:190px}}
+</style>
+<section id="set" data-v hidden><style>#set h2{margin:28px 0 10px}#set .box{max-width:760px}#gate{position:fixed;inset:0;z-index:30;background:var(--green);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}#gate .in{background:var(--bg);height:100%;display:grid;align-content:center;padding:6vw;overflow-y:auto}#gate form{display:grid;gap:14px;max-width:400px}#gate svg{width:min(60%,320px);margin:auto}@media(max-width:700px){#gate{grid-template-columns:1fr;grid-template-rows:150px 1fr}#gate svg{width:90px}}.code{font:700 22px/1.6 Consolas,monospace;background:var(--pink);padding:12px;border-radius:6px;text-align:center;user-select:all}</style>
+<div class="head row sp"><h1>ڕێکخستن</h1><button data-a="logout">چوونەدەرەوە (<span id="mename"></span>)</button></div>
+<div class="box"><h2 style="margin-top:0">چاپکردنی پسوولە</h2><form data-f="conf" id="cform"></form>
+<div data-m><h2>بەکارهێنەران</h2><table><tbody id="urows"></tbody></table><button data-a="user" style="margin-top:10px">بەکارهێنەری نوێ</button>
+<h2>پاراستنی داتا</h2><p class="dim" id="bkt"></p><div class="row" style="margin-top:10px" id="bkb"><button data-a="backup">باکئەپ هەڵبگرە</button><button data-a="obk" data-d>فۆڵدەری باکئەپ</button><button class="bad" data-a="restore">گەڕاندنەوەی باکئەپ</button></div>
+<h2 data-d>داتابەیس</h2><p id="dbt" data-d></p><button data-d data-a="pg" style="margin-top:10px">گۆڕینی داتابەیس</button></div></div></section>
+<section id="about" data-v hidden>
+<div class="band ph"><div><h1>دەرمانخانەی دایک</h1><p>ئەم سیستەمە فرۆشتن، کڕین، کۆگا و قەرزی دەرمانخانەکە لە یەک شوێندا کۆدەکاتەوە. هەر کارتۆنێک بەرواری بەسەرچوونی خۆی هەیە؛ ئەوەی زووتر بەسەردەچێت یەکەم جار دەفرۆشرێت، و دەرمانی بەسەرچوو نافرۆشرێت.</p><dl id="shop"></dl><button data-a="shop" data-m>دەستکاری زانیاری دەرمانخانە</button></div>
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20v18h18v20H42v18H22V42H4V22h18z" fill="#fff"/><path d="M42 42h18V22l0 20H42v18H22l20 0z" fill="#ffd6e0"/><path d="M32 45C19 36 20 24 26.500 24c3 0 5 2 5.500 4 .5-2 2.500-4 5.500-4C44 24 45 36 32 45z" fill="#d81e4a"/></svg></div>
+<div class="band zt"><img src="zeraktech-mark.png" alt="لۆگۆی زیرەک تێک"><div><h2>دەربارەی زیرەک تێک</h2><p>ئەم سیستەمە لەلایەن زیرەک تێکەوە دروستکراوە: تیمێکی دوو کەسی لە دیڤلۆپەری وێب و ئەپ.</p><p>ئامانجی سەرەکیمان گۆڕینی بیرۆکەیە بۆ سیستەمی کارا و پراکتیکی کە وەڵامی پێداویستییە ڕاستەقینەکانی بەکارهێنەران بداتەوە. لە هەموو پرۆژەیەکدا پابەندی سێ بنەمای سەرەکین: پاراستنی ئاسایشی داتا، بنیاتنانی داتابەیسێکی یەکگرتوو و هاوبەش، و دابینکردنی ڕووکارێکی ڕوون و ئاسان بۆ بەکارهێنەر.</p>
+<div class="row" style="margin-top:18px"><button class="btn" data-a="wa" data-i="1">واتسئاپ <bdi>0770 995 0499</bdi></button><button class="btn" data-a="wa" data-i="2">واتسئاپ <bdi>0771 891 1412</bdi></button></div></div></div>
+</section>
+</main></div></div>
+<style>
+dialog{border:0;border-radius:8px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:90vh;padding:20px;overflow-y:auto}dialog::backdrop{background:#04140dbb}
+dialog form,dialog .c{display:grid;gap:12px}
+#toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:20;border:0}
+.rc{background:var(--pink);padding:16px;border-radius:4px}.rc .row{padding:4px 0}
+</style>
+<div id="gate"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20v18h18v20H42v18H22V42H4V22h18z" fill="#fff"/><path d="M32 45C19 36 20 24 26.5 24c3 0 5 2 5.5 4 .5-2 2.5-4 5.5-4C44 24 45 36 32 45z" fill="#d81e4a"/></svg><div class="in" id="gin"></div></div>
+<dialog id="dlg"></dialog><div id="toast" role="status" popover="manual"></div>
+<script src="host.js"></script><script src="app.js"></script>
+<style>#clist{max-height:46vh;overflow-y:auto;border-block:1px solid var(--line);padding-block:6px}#clist h3{margin:12px 0 2px}#clist label.ck{font-weight:400;border-bottom:1px solid var(--line)}</style>
+</body></html>
