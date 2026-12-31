@@ -2,7 +2,7 @@
 <html lang="ckb" dir="rtl"><head><meta charset="utf-8">
 <title>دەرمانخانەی دایک</title>
 <meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#00573f"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' https://www.google.com/images/cleardot.gif; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self'">
 <style>
 @font-face{font-family:Vazirmatn;src:url(Vazirmatn.woff2) format('woff2');font-weight:100 900}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0c211a,#eaf6f0);--dim:light-dark(#50655c,#9db8ac);--line:light-dark(#d5e2dc,#1f3c30);--soft:light-dark(#eef6f2,#0b2419);--green:#00573f;--act:light-dark(#00704f,#35c794);--on:light-dark(#fff,#04140d);--pink:light-dark(#ffd6e0,#3d1723);--red:light-dark(#c4123a,#ff8aa0);--amber:light-dark(#8a5200,#ffc46b)}
@@ -141,7 +141,7 @@ table{width:100%;border-collapse:collapse}th{text-align:start;font-size:14px;col
 <div class="head row sp"><h1>ڕێکخستن</h1><button data-a="logout">چوونەدەرەوە (<span id="mename"></span>)</button></div>
 <div class="box"><h2 style="margin-top:0">چاپکردنی پسوولە</h2><form data-f="conf" id="cform"></form>
 <div data-m><h2>بەکارهێنەران</h2><table><tbody id="urows"></tbody></table><button data-a="user" style="margin-top:10px">بەکارهێنەری نوێ</button>
-<h2>پاراستنی داتا</h2><p class="dim" id="bkt"></p><div class="row" style="margin-top:10px" id="bkb"><button data-a="backup">باکئەپ هەڵبگرە</button><button data-a="obk" data-d>فۆڵدەری باکئەپ</button><button class="bad" data-a="restore">گەڕاندنەوەی باکئەپ</button></div>
+<h2>پاراستنی داتا</h2><p class="dim" id="bkt"></p><div class="row" style="margin-top:10px" id="bkb"><button data-a="backup">باکئەپ هەڵبگرە</button><button data-a="obk" data-d>فۆڵدەری باکئەپ</button><button class="bad" data-a="restore" id="rsb">گەڕاندنەوەی باکئەپ</button></div><div id="impb" hidden style="margin-top:14px"><p>داتای کۆنت هەیە؟ پێش زیادکردنی هیچ دەرمانێک بیگوازەرەوە.</p><div class="row" style="margin-top:8px"><button data-a="imp" data-i="importOld">داتای کۆنی ئەم وێبگەڕە</button><button data-a="imp" data-i="importFile">لە فایلی باکئەپەوە</button></div></div>
 <h2 data-d>داتابەیس</h2><p id="dbt" data-d></p><button data-d data-a="pg" style="margin-top:10px">گۆڕینی داتابەیس</button></div></div></section>
 <section id="about" data-v hidden>
 <div class="band ph"><div><h1>دەرمانخانەی دایک</h1><p>ئەم سیستەمە فرۆشتن، کڕین، کۆگا و قەرزی دەرمانخانەکە لە یەک شوێندا کۆدەکاتەوە. هەر کارتۆنێک بەرواری بەسەرچوونی خۆی هەیە؛ ئەوەی زووتر بەسەردەچێت یەکەم جار دەفرۆشرێت، و دەرمانی بەسەرچوو نافرۆشرێت.</p><dl id="shop"></dl><button data-a="shop" data-m>دەستکاری زانیاری دەرمانخانە</button></div>
